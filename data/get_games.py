@@ -33,7 +33,7 @@ files = [f for f in mp["files"] if f.get("generation", 0) == gen and overlaps(f)
 print(f"TEST_ONE_CHUNK: {TEST_ONE_CHUNK}")
 print(f"CLEAN_DATA: {CLEAN_DATA}")
 print(f"{len(files)} files, {sum(f['bytes'] for f in files)/1e9:.1f} GB, kinds: {sorted({f['kind'] for f in files})}", flush=True)
-if input("Enter 'y' to continue, or a different string to cancel").strip().lower() != "y":
+if input("Enter 'y' to continue, or a different string to cancel\n").strip().lower() != "y":
     raise SystemExit
 urls_win = [f"{base}/{f['key']}" for f in files]
 src = f"read_parquet({urls_win!r}, union_by_name = true)"
@@ -56,7 +56,7 @@ while lo < END_TS:
     final = OUT / f"chunk_{lo}_{hi}.parquet"
     if not final.exists():
         where = (f"start_time >= to_timestamp({lo}) AND start_time < to_timestamp({hi}) "
-                 f"AND match_mode = 'Ranked'")
+                 f"AND match_mode = 'Ranked' AND rank_interval = 2")
         keep_filter = ""                         # empty = no cleaning
 
         if CLEAN_DATA:
