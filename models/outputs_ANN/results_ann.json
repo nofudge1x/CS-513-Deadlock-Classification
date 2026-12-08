@@ -1,0 +1,275 @@
+{
+  "model": "ann",
+  "created_utc": "2026-12-08 00:33:04",
+  "config": {
+    "CHRONO_HOLDOUT_DAYS": 3,
+    "CROSS_FIT": true,
+    "N_FOLDS": 5,
+    "REJUV_WINDOW_S": 180,
+    "C_FULL_GAME_CLAIMS": false,
+    "POST_WINDOW_S": 180,
+    "MAX_MATCHES": null,
+    "TAKEN_BY": "killer",
+    "TIME_BINS": [0, 20, 23, 26, 29, 32, null]
+  },
+  "split_matches": {
+    "train": 473302,
+    "val": 101294,
+    "test": 100944,
+    "holdout": 78302
+  },
+  "features": {
+    "A": [
+      "mb_time_min",
+      "soul_pct_pre",
+      "kill_lead_pre",
+      "soul_pct_momentum_pre",
+      "walkers_taken_sofar",
+      "walkers_lost_sofar",
+      "structs_taken_sofar",
+      "structs_lost_sofar"
+    ],
+    "B": [
+      "mb_time_min",
+      "soul_pct_pre",
+      "kill_lead_pre",
+      "soul_pct_momentum_pre",
+      "walkers_taken_sofar",
+      "walkers_lost_sofar",
+      "structs_taken_sofar",
+      "structs_lost_sofar",
+      "mb_claimed"
+    ],
+    "C": [
+      "mb_time_min",
+      "soul_pct_pre",
+      "kill_lead_pre",
+      "soul_pct_momentum_pre",
+      "walkers_taken_sofar",
+      "walkers_lost_sofar",
+      "structs_taken_sofar",
+      "structs_lost_sofar",
+      "mb_claimed",
+      "soul_pct_swing_post",
+      "kill_swing_post",
+      "tf_won_post",
+      "tf_lost_post",
+      "walkers_taken_post",
+      "walkers_lost_post"
+    ],
+    "wp_main": [
+      "time_min",
+      "soul_pct",
+      "kill_lead",
+      "walkers_taken",
+      "walkers_lost",
+      "structs_taken",
+      "structs_lost"
+    ],
+    "wp_mb": [
+      "time_min",
+      "soul_pct",
+      "kill_lead",
+      "walkers_taken",
+      "walkers_lost",
+      "structs_taken",
+      "structs_lost",
+      "mb_taken",
+      "mb_lost",
+      "rejuv",
+      "rejuv_enemy",
+      "mb_since_min"
+    ]
+  },
+  "test": {
+    "A": {
+      "accuracy": 0.7321054076310733,
+      "precision": 0.7360053589371441,
+      "recall": 0.723842986549547,
+      "F1": 0.7298735088156328,
+      "AUC": 0.811027227305775,
+      "log_loss": 0.528900143851676,
+      "Brier": 0.17749161460240606,
+      "rows": 182150.0
+    },
+    "B": {
+      "accuracy": 0.7971781498764754,
+      "precision": 0.7980420874123179,
+      "recall": 0.7957287949492177,
+      "F1": 0.7968837623566409,
+      "AUC": 0.8720258939020148,
+      "log_loss": 0.44834065129928924,
+      "Brier": 0.1443873496266249,
+      "rows": 182150.0
+    },
+    "C": {
+      "accuracy": 0.8556464452374417,
+      "precision": 0.8553109334035388,
+      "recall": 0.8561185835849574,
+      "F1": 0.8557145679229131,
+      "AUC": 0.936083529447312,
+      "log_loss": 0.32095283362053767,
+      "Brier": 0.10175775948228741,
+      "rows": 182150.0
+    }
+  },
+  "holdout": {
+    "A": {
+      "accuracy": 0.7337184125808381,
+      "precision": 0.7374629133801288,
+      "recall": 0.72583402182274,
+      "F1": 0.7316022599194527,
+      "AUC": 0.8114959760237233,
+      "log_loss": 0.5288540724716273,
+      "Brier": 0.17726284256928035,
+      "rows": 140404.0
+    },
+    "B": {
+      "accuracy": 0.7965371356941398,
+      "precision": 0.797550133642068,
+      "recall": 0.7948349049884619,
+      "F1": 0.7961902044019549,
+      "AUC": 0.87083793662877,
+      "log_loss": 0.45020089799281426,
+      "Brier": 0.14490950140890813,
+      "rows": 140404.0
+    },
+    "C": {
+      "accuracy": 0.8548260733312442,
+      "precision": 0.8547502741501346,
+      "recall": 0.8549329078943619,
+      "F1": 0.8548415812674923,
+      "AUC": 0.9363093222857495,
+      "log_loss": 0.3206506635647022,
+      "Brier": 0.10164730037147647,
+      "rows": 140404.0
+    }
+  },
+  "oof": {
+    "B": {
+      "accuracy": 0.7975334691978533,
+      "precision": 0.7947368079402276,
+      "recall": 0.8022778058098464,
+      "F1": 0.7984895028272907,
+      "AUC": 0.8731836993353189,
+      "log_loss": 0.44658172500002546,
+      "Brier": 0.14371795638597742,
+      "rows": 1220824
+    }
+  },
+  "wp_auc": {
+    "main": 0.8057011932569524,
+    "+MB": 0.8065889996894223
+  },
+  "effects": {
+    "cf": {
+      "pp": 38.24313784595012,
+      "lo": 38.21905243298356,
+      "hi": 38.26722325891668
+    },
+    "cf_behind": {
+      "pp": 37.077389343008186,
+      "lo": 37.04984562615034,
+      "hi": 37.104933059866035
+    },
+    "wpa_main": {
+      "pp": 18.032866368833208,
+      "lo": 17.974333274615613,
+      "hi": 18.091399463050802
+    },
+    "placebo_main": {
+      "pp": 6.020906451722042,
+      "lo": 5.9730158773904485,
+      "hi": 6.068797026053635
+    },
+    "net_wpa_main": {
+      "pp": 12.01195991711117,
+      "lo": 11.928435755667726,
+      "hi": 12.095484078554614
+    },
+    "wpa_mb": {
+      "pp": 16.81353554919805,
+      "lo": 16.754453608858338,
+      "hi": 16.87261748953776
+    },
+    "wpa_gap": {
+      "pp": -1.2193308196351602,
+      "lo": -1.2277692452465456,
+      "hi": -1.2108923940237748
+    },
+    "wpa_main_behind": {
+      "pp": 26.703428089573833,
+      "lo": 26.539431850946983,
+      "hi": 26.867424328200684
+    },
+    "wpa_gap_behind": {
+      "pp": -1.636970639968873,
+      "lo": -1.658122043321975,
+      "hi": -1.6158192366157713
+    }
+  },
+  "effects_by_time": {
+    "< 20 min": {
+      "wpa": 15.163711815285657,
+      "placebo": 9.498861290095006,
+      "net_wpa": 5.664850525190653,
+      "gap": -1.3760038116115152,
+      "cf": 31.014600715858215,
+      "matches": 39387
+    },
+    "20\u201323 min": {
+      "wpa": 14.348361785715289,
+      "placebo": 6.51426677789369,
+      "net_wpa": 7.834095007821598,
+      "gap": -1.3374516360332516,
+      "cf": 31.178469368808347,
+      "matches": 100781
+    },
+    "23\u201326 min": {
+      "wpa": 16.675465289602393,
+      "placebo": 7.515737419140474,
+      "net_wpa": 9.159727870461916,
+      "gap": -1.3349958323667552,
+      "cf": 36.94631279794693,
+      "matches": 154645
+    },
+    "26\u201329 min": {
+      "wpa": 20.401743638882447,
+      "placebo": 4.721319553621837,
+      "net_wpa": 15.680424085260611,
+      "gap": -1.0923016596590944,
+      "cf": 40.87034779342017,
+      "matches": 151012
+    },
+    "29\u201332 min": {
+      "wpa": 18.869057200021775,
+      "placebo": 5.19352172319387,
+      "net_wpa": 13.675535476827905,
+      "gap": -1.1640924805394592,
+      "cf": 42.49795506249805,
+      "matches": 91363
+    },
+    "\u2265 32 min": {
+      "wpa": 21.58532102133619,
+      "placebo": 4.026613301950147,
+      "net_wpa": 17.55870771938604,
+      "gap": -1.0591024635611934,
+      "cf": 43.866555869322134,
+      "matches": 73224
+    }
+  },
+  "effects_from": {
+    "counterfactual": "out-of-fold predictions (5-fold cross-fitting) on 610,412 non-holdout matches",
+    "wpa": "out-of-fold predictions (5-fold cross-fitting) on 610,412 non-holdout first-Mid-Boss events"
+  },
+  "n_events": {
+    "counterfactual_matches": 610412,
+    "wpa_events": 610412
+  },
+  "ann": {
+    "hidden": [128, 64, 32],
+    "alpha": 0.001,
+    "calibrate": false,
+    "wp_hidden": [32, 16]
+  }
+}
