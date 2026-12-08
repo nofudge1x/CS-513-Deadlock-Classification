@@ -1,3 +1,7 @@
+# Course : CS 513- Data Mining & Machine Learning
+# First Name : David, Lewis, Stephen
+# Last Name : Kim, Goldenberg, D'Agostino
+# purpose : getting match data
 import duckdb, requests, pathlib, datetime as dt
 
 manifest = requests.get("https://data.deadlock-api.com/v1/manifest.json").json()

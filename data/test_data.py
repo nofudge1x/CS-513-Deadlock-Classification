@@ -1,3 +1,7 @@
+# Course : CS 513- Data Mining & Machine Learning
+# First Name : David, Lewis, Stephen
+# Last Name : Kim, Goldenberg, D'Agostino
+# purpose : check if data is cleaned
 import duckdb, pathlib
 
 # Same folder logic as the download script (relative to this file, not your terminal's folder)
